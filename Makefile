@@ -15,9 +15,9 @@ BUILD_DIR = build
 # =====================
 # SRCS and OBJS
 # =====================
-SRCS  = main.c startup.S
-OBJS  = $(SRCS:%.c=$(BUILD_DIR)/%.o)
-OBJS := $(OBJS:%.S=$(BUILD_DIR)/%.o)
+SRCS  = $(wildcard src/*.c src/*.S)
+OBJS  = $(SRCS:src/%.c=$(BUILD_DIR)/%.o)
+OBJS := $(OBJS:src/%.S=$(BUILD_DIR)/%.o)
 
 
 # =====================
